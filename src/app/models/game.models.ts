@@ -1,5 +1,5 @@
-export const BOARD_ROWS = 15;
-export const BOARD_COLS = 19;
+export const BOARD_ROWS = 19;
+export const BOARD_COLS = 15;
 export const HUMAN_PLAYER = 1;
 export const BOT_PLAYER = 2;
 

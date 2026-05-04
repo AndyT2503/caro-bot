@@ -68,11 +68,11 @@ p {
   padding: 0;
 }
 
-.cell:nth-child(19n) {
+.cell:nth-child(15n) {
   border-right: 0;
 }
 
-.cell:nth-last-child(-n + 19) {
+.cell:nth-last-child(-n + 15) {
   border-bottom: 0;
 }
 

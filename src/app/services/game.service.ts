@@ -27,6 +27,7 @@ export class GameService {
   ];
 
   private readonly stateSignal = signal<GameState>(this.createInitialState('human'));
+  private botTurnId = 0;
 
   readonly state = this.stateSignal.asReadonly();
   readonly board = computed(() => this.state().board);
@@ -39,6 +40,7 @@ export class GameService {
   }
 
   startGame(firstPlayer: FirstPlayer): void {
+    this.botTurnId++;
     this.stateSignal.set(this.createInitialState(firstPlayer));
 
     const firstMoveOwner = firstPlayer === 'human' ? HUMAN_PLAYER : BOT_PLAYER;
@@ -55,10 +57,6 @@ export class GameService {
         message: 'Bot opened at center. Your turn.'
       });
     }
-  }
-
-  setBotDepth(depth: number): void {
-    this.botService.setDepth(depth);
   }
 
   playHumanMove(row: number, col: number): void {
@@ -90,7 +88,9 @@ export class GameService {
     return false;
   }
 
-  private playBotMove(): void {
+  private async playBotMove(): Promise<void> {
+    const turnId = ++this.botTurnId;
+
     this.patchState({
       currentTurn: BOT_PLAYER,
       isBotThinking: true,
@@ -98,8 +98,17 @@ export class GameService {
     });
 
     const boardCopy = this.cloneBoard(this.board());
-    const botMove = this.botService.getBestMove(boardCopy);
-    this.placeMove(botMove, BOT_PLAYER);
+    const botMove = await this.botService.getBestMove(boardCopy);
+
+    if (
+      turnId !== this.botTurnId ||
+      this.state().status !== 'playing' ||
+      this.state().currentTurn !== BOT_PLAYER
+    ) {
+      return;
+    }
+
+    this.placeMove(this.getLegalBotMove(botMove), BOT_PLAYER);
   }
 
   private placeMove(move: Move, player: Player): void {
@@ -200,8 +209,28 @@ export class GameService {
     };
   }
 
+  private getLegalBotMove(move: Move): Move {
+    if (this.isInside(move.row, move.col) && this.board()[move.row][move.col] === 0) {
+      return move;
+    }
+
+    const center = this.centerMove();
+    if (this.board()[center.row][center.col] === 0) {
+      return center;
+    }
+
+    for (let row = 0; row < BOARD_ROWS; row++) {
+      for (let col = 0; col < BOARD_COLS; col++) {
+        if (this.board()[row][col] === 0) {
+          return { row, col };
+        }
+      }
+    }
+
+    return center;
+  }
+
   private isInside(row: number, col: number): boolean {
     return row >= 0 && row < BOARD_ROWS && col >= 0 && col < BOARD_COLS;
   }
 }
-
