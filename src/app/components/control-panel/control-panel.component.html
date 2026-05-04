@@ -1,0 +1,51 @@
+<aside class="panel" aria-label="Game controls">
+  <div class="panel-section">
+    <h2>Caro Bot</h2>
+    <p>15 x 19 Gomoku, human X vs bot O.</p>
+  </div>
+
+  <div class="panel-section">
+    <h3>First Move</h3>
+    <div class="segmented" role="group" aria-label="Choose first player">
+      <button
+        type="button"
+        [class.active]="firstPlayer() === 'human'"
+        (click)="chooseFirstPlayer('human')"
+      >
+        Human
+      </button>
+      <button
+        type="button"
+        [class.active]="firstPlayer() === 'bot'"
+        (click)="chooseFirstPlayer('bot')"
+      >
+        Bot
+      </button>
+    </div>
+  </div>
+
+  <label class="panel-section depth-control">
+    <span>Search Depth</span>
+    <input
+      type="number"
+      min="1"
+      max="4"
+      [ngModel]="botDepth()"
+      (ngModelChange)="updateDepth($event)"
+    />
+  </label>
+
+  <button type="button" class="restart" (click)="restart()">Restart Game</button>
+
+  <dl class="stats">
+    <div>
+      <dt>Moves</dt>
+      <dd>{{ state().moveCount }}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{{ state().status }}</dd>
+    </div>
+  </dl>
+</aside>
+

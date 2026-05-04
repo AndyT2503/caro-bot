@@ -1,0 +1,34 @@
+<section class="board-shell" aria-label="Gomoku board">
+  <div class="board-header">
+    <div>
+      <h2>Board</h2>
+      <p>{{ statusLabel() }}</p>
+    </div>
+    <div class="turn-indicator" [class.bot]="state().currentTurn === botPlayer">
+      {{ state().currentTurn === humanPlayer ? 'Human' : 'Bot' }}
+    </div>
+  </div>
+
+  <div class="board-grid" [style.grid-template-columns]="gridTemplateColumns">
+    @for (row of board(); track $index; let rowIndex = $index) {
+      @for (cell of row; track $index; let colIndex = $index) {
+        <button
+          type="button"
+          class="cell"
+          [class.last]="isLastMove(rowIndex, colIndex)"
+          [disabled]="!canHumanPlay() || cell !== 0"
+          [attr.aria-label]="'Row ' + (rowIndex + 1) + ', column ' + (colIndex + 1)"
+          [ngClass]="{
+            human: cell === humanPlayer,
+            bot: cell === botPlayer,
+            empty: cell === 0
+          }"
+          (click)="play(rowIndex, colIndex)"
+        >
+          {{ cellLabel(cell) }}
+        </button>
+      }
+    }
+  </div>
+</section>
+

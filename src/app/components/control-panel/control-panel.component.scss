@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  color: #172033;
+}
+
+.panel-section {
+  display: grid;
+  gap: 0.55rem;
+}
+
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+h3,
+.depth-control span {
+  color: #39445a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+p {
+  color: #586174;
+  line-height: 1.45;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #d4dbe6;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: 0;
+  background: #ffffff;
+  color: #344055;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.7rem;
+}
+
+.segmented button + button {
+  border-left: 1px solid #d4dbe6;
+}
+
+.segmented button.active {
+  background: #20304a;
+  color: #ffffff;
+}
+
+.depth-control input {
+  width: 100%;
+  border: 1px solid #d4dbe6;
+  border-radius: 8px;
+  color: #172033;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+.restart {
+  border: 0;
+  border-radius: 8px;
+  background: #b84234;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0.8rem 1rem;
+}
+
+.stats {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dt {
+  color: #586174;
+}
+
+dd {
+  margin: 0;
+  font-weight: 800;
+  text-transform: capitalize;
+}

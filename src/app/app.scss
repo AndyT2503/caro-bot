@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #edf1f5;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin: 0 auto;
+  max-width: 1220px;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+app-control-panel,
+app-board {
+  align-self: start;
+  border: 1px solid #e0e5ee;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 1rem;
+}
+
+@media (max-width: 900px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
